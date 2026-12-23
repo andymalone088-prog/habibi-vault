@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Habibi Vault — Catálogo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cinzel:wght@500;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0c0c0f;
+      --surface: #14141a;
+      --surface-2: #1b1b22;
+      --text: #f5f3ee;
+      --muted: #a6a198;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.12);
+      --border: rgba(212, 175, 55, 0.25);
+      --soldout: #c94a4a;
+      --ok: #3ea86b;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Montserrat', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, #18140f 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      padding-bottom: 50px;
+      overflow-x: hidden;
+    }
+
+    header {
+      text-align: center;
+      padding: 42px 20px 28px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+
+    header::before {
+      content: "";
+      position: absolute;
+      top: 14px; left: 20px; right: 20px; bottom: 0;
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      pointer-events: none;
+    }
+
+    .arabic-tag {
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.3em;
+      color: var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 6px;
+      text-transform: uppercase;
+    }
+
+    .star-ornament {
+      font-size: 0.85rem;
+      color: var(--gold);
+      opacity: 0.85;
+    }
+
+    .brand {
+      font-family: "Alex Brush", cursive, serif;
+      font-size: clamp(3.2rem, 7vw, 4.8rem);
+      font-weight: 400;
+      background: linear-gradient(135deg, #fff2cc 0%, #d4af37 50%, #a37f28 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 15px rgba(212, 175, 55, 0.15);
+      line-height: 1.1;
+      letter-spacing: 0.02em;
+    }
+
+    .slogan {
+      font-family: "Cinzel", serif;
+      margin-top: 6px;
+      color: var(--muted);
+      font-size: clamp(0.7rem, 1.8vw, 0.8rem);
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+    }
+
+    .divider-ornament {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 14px;
+      opacity: 0.7;
+    }
+
+    .divider-line {
+      width: 60px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    /* CARRUSEL HORIZONTAL — SOLO FRASCOS SIN FONDO */
+    .carousel-section {
+      padding: 36px 0 28px;
+      text-align: center;
+      overflow: hidden;
+      position: relative;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.08) 0%, transparent 65%);
+    }
+
+    .carousel-wrapper {
+      width: 100%;
+      overflow: hidden;
+      position: relative;
+      mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, black 14%, black 86%, transparent 100%);
+    }
+
+    .carousel-track {
+      display: flex;
+      align-items: center;
+      gap: 48px;
+      width: max-content;
+      animation: scrollRosca 32s linear infinite;
+      padding: 18px 0;
+    }
+
+    .carousel-track:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes scrollRosca {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .rosca-item {
+      height: 210px;
+      width: 170px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      background: transparent;
+      border: none;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .rosca-item::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 82px;
+      height: 12px;
+      background: radial-gradient(ellipse at center, rgba(212, 175, 55, 0.32) 0%, transparent 72%);
+      border-radius: 50%;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .rosca-item img {
+      max-height: 100%;
+      max-width: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.78)) drop-shadow(0 0 12px rgba(212, 175, 55, 0.14));
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .rosca-item:hover {
+      transform: translateY(-10px) scale(1.1);
+    }
+
+    .rosca-item:hover img {
+      filter: drop-shadow(0 20px 26px rgba(0, 0, 0, 0.9)) drop-shadow(0 0 22px rgba(212, 175, 55, 0.4));
+    }
+
+    .rosca-item:hover::after {
+      transform: translateX(-50%) scale(1.2);
+      opacity: 1;
+    }
+
+    @media (max-width: 600px) {
+      .carousel-track { gap: 30px; }
+      .rosca-item { height: 155px; width: 130px; }
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 18px 16px 0;
+    }
+
+    .controls {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      background: var(--surface);
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.95rem;
+      outline: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      border-color: var(--gold);
+    }
+
+    .meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin: 16px 2px 18px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      position: relative;
+      background: var(--surface);
+      border: 1px solid rgba(212, 175, 55, 0.32);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      padding: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card::before,
+    .card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 0.68rem;
+      color: var(--gold);
+      opacity: 0.75;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .card::before { top: 6px; left: 8px; }
+    .card::after  { bottom: 6px; right: 8px; }
+
+    .card-inner {
+      border: 1px solid rgba(212, 175, 55, 0.16);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02) 0%, transparent 100%);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--gold);
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45), 0 0 14px rgba(212, 175, 55, 0.14);
+    }
+
+    .card.agotado {
+      opacity: 0.78;
+    }
+
+    .thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.18);
+    }
+
+    .thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .fallback {
+      padding: 16px;
+      text-align: center;
+      color: var(--gold);
+      font-family: "Cinzel", serif;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+    }
+
+    .badge-estado {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      z-index: 2;
+    }
+
+    .badge-estado.disp {
+      background: rgba(62, 168, 107, 0.92);
+      color: #fff;
+    }
+
+    .badge-estado.agot {
+      background: rgba(201, 74, 74, 0.95);
+      color: #fff;
+    }
+
+    .body {
+      padding: 13px 13px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 1;
+    }
+
+    .brand-tag {
+      font-family: "Cinzel", serif;
+      font-size: 0.72rem;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 600;
+    }
+
+    .name {
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.25;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.72rem;
+      color: var(--muted);
+      background: var(--gold-soft);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      padding: 3px 8px;
+      border-radius: 6px;
+    }
+
+    .price {
+      margin-top: auto;
+      padding-top: 10px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f3e2a3;
+      border-top: 1px solid rgba(212, 175, 55, 0.12);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      background: var(--surface);
+      border-radius: 14px;
+      border: 1px dashed var(--border);
+    }
+
+    /* VISTA AMPLIADA (MODAL) */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 8, 11, 0.86);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-card {
+      position: relative;
+      background: var(--surface);
+      border: 2px solid var(--gold);
+      border-radius: 18px;
+      width: 100%;
+      max-width: 420px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 8px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(212, 175, 55, 0.2);
+      transform: scale(0.92);
+      transition: transform 0.22s ease;
+    }
+
+    .modal-overlay.active .modal-card {
+      transform: scale(1);
+    }
+
+    .modal-inner {
+      border: 1px solid rgba(212, 175, 55, 0.25);
+      border-radius: 14px;
+      overflow: hidden;
+      background: linear-gradient(180deg, rgba(255,255,255,0.03) 0%, transparent 100%);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 34px;
+      height: 34px;
+      background: rgba(20, 20, 26, 0.88);
+      border: 1px solid var(--gold);
+      color: var(--gold);
+      border-radius: 50%;
+      font-size: 1.2rem;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 10;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      background: var(--gold);
+      color: #000;
+    }
+
+    .modal-thumb {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      background: var(--surface-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.22);
+    }
+
+    .modal-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-badge {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      z-index: 2;
+    }
+
+    .modal-badge.disp { background: rgba(62, 168, 107, 0.94); color: #fff; }
+    .modal-badge.agot { background: rgba(201, 74, 74, 0.95); color: #fff; }
+
+    .modal-body {
+      padding: 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-ornament {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      opacity: 0.8;
+    }
+
+    .modal-ornament span:not(.star-ornament) {
+      width: 40px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .modal-brand {
+      font-family: "Cinzel", serif;
+      font-size: 0.85rem;
+      color: var(--gold);
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      font-weight: 600;
+    }
+
+    .modal-name {
+      font-size: 1.45rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--text);
+    }
+
+    .modal-tags {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 4px 0;
+    }
+
+    .modal-tag {
+      font-size: 0.75rem;
+      color: #fff;
+      background: rgba(212, 175, 55, 0.15);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .modal-price {
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: #f3e2a3;
+      margin-top: 4px;
+    }
+
+    .modal-order-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      margin-top: 10px;
+      padding: 13px 20px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #e5b338 0%, #b88a1e 100%);
+      color: #0b0904;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      letter-spacing: 0.04em;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .modal-order-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 18px rgba(212, 175, 55, 0.3);
+    }
+
+    .modal-footer {
+      font-size: 0.74rem;
+      color: var(--muted);
+      border-top: 1px solid rgba(212, 175, 55, 0.15);
+      padding-top: 12px;
+      margin-top: 6px;
+      width: 100%;
+      letter-spacing: 0.04em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .modal-card::before, .modal-card::after {
+      content: "✦";
+      position: absolute;
+      font-size: 0.75rem;
+      color: var(--gold);
+      opacity: 0.85;
+      z-index: 5;
+      pointer-events: none;
+    }
+    .modal-card::before { top: 10px; left: 12px; }
+    .modal-card::after { bottom: 10px; right: 12px; }
+
+    /* PIE DE PÁGINA CON WHATSAPP */
+    .site-footer {
+      margin-top: 56px;
+      padding: 40px 20px 20px;
+      text-align: center;
+      border-top: 1px solid var(--border);
+    }
+
+    .site-footer p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 18px;
+    }
+
+    .wa-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: #25d366;
+      color: #07381b;
+      padding: 14px 28px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37, 211, 102, 0.25);
+      transition: transform 0.2s ease;
+    }
+
+    .wa-link:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="arabic-tag">
+      <span class="star-ornament">۞</span>
+      <span>Boutique de Fragancias</span>
+      <span class="star-ornament">۞</span>
+    </div>
+    <div class="brand">Habibi Vault</div>
+    <p class="slogan">El poder de una presencia inolvidable</p>
+    <div class="divider-ornament">
+      <span class="divider-line"></span>
+      <span class="star-ornament">✦</span>
+      <span class="divider-line"></span>
+    </div>
+  </header>
+
+  <section class="carousel-section" aria-label="Fragancias destacadas">
+    <div class="carousel-wrapper">
+      <div class="carousel-track" id="carouselTrack"></div>
+    </div>
+  </section>
+
+  <main class="container">
+    <section class="controls" aria-label="Filtros del catálogo">
+      <input id="search" type="search" placeholder="Buscar perfume, marca o ml..." />
+      <select id="priceFilter">
+        <option value="all">Todos los precios</option>
+        <option value="10">$10 USD</option>
+        <option value="25">$25 USD</option>
+        <option value="45">$45 USD</option>
+        <option value="55">$55 USD</option>
+        <option value="60">$60 USD</option>
+      </select>
+      <select id="genderFilter">
+        <option value="all">Todos los géneros</option>
+        <option value="Hombre">Hombre</option>
+        <option value="Mujer">Mujer</option>
+        <option value="Unisex">Unisex</option>
+      </select>
+      <select id="typeFilter">
+        <option value="all">Todos los tipos</option>
+        <option value="Diseñador">Diseñador</option>
+        <option value="Árabe">Árabe</option>
+        <option value="Nicho">Nicho</option>
+        <option value="Nicho / Lujo">Nicho / Lujo</option>
+        <option value="Splash">Splash</option>
+        <option value="Set">Set</option>
+      </select>
+      <select id="sizeFilter">
+        <option value="all">Todos los tamaños</option>
+        <option value="50">50 ml</option>
+        <option value="100">100 ml</option>
+        <option value="sets">Sets (3x)</option>
+        <option value="standard">Splash</option>
+      </select>
+      <select id="statusFilter">
+        <option value="all">Disponibles y agotados</option>
+        <option value="Disponible">Solo disponibles</option>
+        <option value="Agotado">Solo agotados</option>
+      </select>
+    </section>
+
+    <div class="meta">
+      <span id="countText">Cargando catálogo...</span>
+      <span>Toca cualquier fragancia para ver detalles y pedir</span>
+    </div>
+
+    <section id="grid" class="grid"></section>
+  </main>
+
+  <footer class="site-footer">
+    <p>Habibi Vault · Pedidos directos por WhatsApp</p>
+    <a href="https://wa.me/584127762667" class="wa-link" target="_blank" rel="noopener">
+      Contactar por WhatsApp · +58 412-7762667
+    </a>
+  </footer>
+
+  <div id="modalOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Cerrar">&times;</button>
+      <div class="modal-inner">
+        <div class="modal-thumb">
+          <span id="modalBadge" class="modal-badge"></span>
+          <img id="modalImg" src="" alt="" />
+          <div id="modalFallback" class="fallback" style="display:none;"></div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-ornament">
+            <span></span><span class="star-ornament">✦</span><span></span>
+          </div>
+          <div id="modalBrand" class="modal-brand"></div>
+          <div id="modalName" class="modal-name"></div>
+          <div id="modalTags" class="modal-tags"></div>
+          <div id="modalPrice" class="modal-price"></div>
+          <a id="modalOrderBtn" class="modal-order-btn" href="#" target="_blank" rel="noopener">Realizar pedido</a>
+          <div class="modal-footer">
+            <span class="star-ornament">✦</span>
+            HABIBI VAULT · Atención directa por WhatsApp
+            <span class="star-ornament">✦</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const WA_NUMBER = "584127762667";
+
+    // =========================================================================
+    // LOS 10 FRASCOS SIN FONDO DEL CARRUSEL ("ROSCA") EN img/carrusel/
+    // =========================================================================
+    const destacadosCarrusel = [
+      { nombre: "Asad Bourbon", marca: "Lattafa", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible", img: "img/carrusel/asad-bourbon.png" },
+      { nombre: "Éclaire", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado", img: "img/carrusel/eclaire.png" },
+      { nombre: "Erba Pura", marca: "Xerjoff", tipo: "Nicho", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado", img: "img/carrusel/erbapura.png" },
+      { nombre: "Good Girl", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado", img: "img/carrusel/good-girl.png" },
+      { nombre: "Le Male Elixir", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 55, estado: "Agotado", img: "img/carrusel/jpg-elixir.png" },
+      { nombre: "Khamrah Waha", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible", img: "img/carrusel/khamrah-waha.png" },
+      { nombre: "Odyssey Mega", marca: "Armaf", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible", img: "img/carrusel/odyssey-mega.png" },
+      { nombre: "Sauvage", marca: "Dior", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible", img: "img/carrusel/sauvage.png" },
+      { nombre: "Swiss Army", marca: "Victorinox", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible", img: "img/carrusel/swiss-army.png" },
+      { nombre: "Bombshell", marca: "Victoria's Secret", tipo: "Splash", genero: "Mujer", precio: 10, estado: "Disponible", img: "img/carrusel/vs-bombshell.png" }
+    ];
+
+    const perfumes = [
+      // $10 USD — Splash (1)
+      { nombre: "Splash Victoria Secret", marca: "Victoria's Secret", tipo: "Splash", genero: "Mujer", precio: 10, estado: "Disponible", img: "img/splash-vs.png" },
+
+      // $25 USD — 50 ml (5)
+      { nombre: "9AM", marca: "Afnan", tipo: "Árabe", genero: "Mujer", ml: 50, precio: 25, estado: "Disponible", img: "img/afnan-9am-50ml.jpg" },
+      { nombre: "9AM Dive", marca: "Afnan", tipo: "Árabe", genero: "Unisex", ml: 50, precio: 25, estado: "Disponible", img: "img/afnan-9am-dive-50ml.jpg" },
+      { nombre: "9PM", marca: "Afnan", tipo: "Árabe", genero: "Hombre", ml: 50, precio: 25, estado: "Disponible", img: "img/afnan-9pm-50ml.jpg" },
+      { nombre: "9PM Rebel", marca: "Afnan", tipo: "Árabe", genero: "Hombre", ml: 50, precio: 25, estado: "Disponible", img: "img/afnan-9pm-rebel-50ml.jpg" },
+      { nombre: "9PM Elixir", marca: "Afnan", tipo: "Árabe", genero: "Hombre", ml: 50, precio: 25, estado: "Disponible", img: "img/afnan-9am-elixir-50ml.jpg" },
+
+      // $45 USD — 100 ml (60)
+      { nombre: "La Belle", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Silver Mountain Water", marca: "Creed", tipo: "Nicho", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible", img: "img/creed-silver.jpg" },
+      { nombre: "Eros Flame", marca: "Versace", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Good Girl", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "La Vie Est Belle", marca: "Lancôme", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "CK One", marca: "Calvin Klein", tipo: "Diseñador", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Boss Bottled", marca: "Hugo Boss", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Boss Bottled Night", marca: "Hugo Boss", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Valentino Donna", marca: "Valentino", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Invictus Victory", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Lacoste Pour Femme", marca: "Lacoste", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Lacoste Men", marca: "Lacoste", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "9AM Dive", marca: "Afnan", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible", img: "img/afnan-9am-dive-100ml.jpg" },
+      { nombre: "9AM Pour Femme", marca: "Afnan", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Le Male", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Amber Noir", marca: "Orientica", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "L.12.12 Blanc", marca: "Lacoste", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Acqua di Giò", marca: "Giorgio Armani", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Black Seduction", marca: "Antonio Banderas", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Nautica Voyage", marca: "Nautica", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "1 Million Royal", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "1 Million Lucky", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "1 Million Privé", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Sauvage", marca: "Dior", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Odyssey Mega", marca: "Armaf", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Odyssey Mandarin Sky", marca: "Armaf", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Odyssey Homme", marca: "Armaf", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Odyssey Homme White Edition", marca: "Armaf", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Starwalker", marca: "Montblanc", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Bleu de Chanel", marca: "Chanel", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Bad Boy", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Fresh Couture", marca: "Moschino", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Scandal Intense", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "212 Men NYC", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "212 Sexy Men", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "212 Men NYC Parfum", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Hugo Just Different", marca: "Hugo Boss", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Versace Eros", marca: "Versace", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Club de Nuit Milestone", marca: "Armaf", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Swiss Army", marca: "Victorinox", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Club de Nuit Sillage", marca: "Armaf", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Éclaire", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Light Blue", marca: "Dolce & Gabbana", tipo: "Diseñador", genero: "Unisex", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "212 VIP Black", marca: "Carolina Herrera", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Club de Nuit Untold", marca: "Armaf", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Club de Nuit Imperiale", marca: "Armaf", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Coco Mademoiselle", marca: "Chanel", tipo: "Diseñador", genero: "Mujer", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Polo Red", marca: "Ralph Lauren", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Pure XS", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Phantom", marca: "Paco Rabanne", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Wanted", marca: "Azzaro", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Tommy Clásica", marca: "Tommy Hilfiger", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "360° for Men", marca: "Perry Ellis", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Blue Seduction", marca: "Antonio Banderas", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Yves Saint Laurent", marca: "Yves Saint Laurent", tipo: "Diseñador", genero: "Unisex", ml: 100, precio: 45, estado: "Disponible" },
+      { nombre: "Asad Black", marca: "Lattafa", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Asad Elixir", marca: "Lattafa", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Yara (Clásico)", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Yara Moi", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Yara Candy", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+      { nombre: "Yara Elixir", marca: "Lattafa", tipo: "Árabe", genero: "Mujer", ml: 100, precio: 45, estado: "Agotado" },
+
+      // $55 USD — 100 ml (26)
+      { nombre: "Santal 33", marca: "Le Labo", tipo: "Nicho", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Viking Cairo", marca: "Bharara", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Erba Pura", marca: "Xerjoff", tipo: "Nicho", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Royal Amber", marca: "Orientica", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Azure Fantasy", marca: "Orientica", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Oud Saffron", marca: "Orientica", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Le Male Elixir", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Ultra Male", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Art of Universe", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Art of Arabia I", marca: "Lattafa", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Bharara King Soleil", marca: "Bharara", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible", img: "img/bharara-king-soleil.png" },
+      { nombre: "Khamrah Zanqam", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Khamrah", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Khamrah Qahwa", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Khamrah Waha", marca: "Lattafa", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "9PM Night Out", marca: "Afnan", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Amber Oud Blue Edition", marca: "Al Haramain", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Amber Oud Gold Edition", marca: "Al Haramain", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Amber Oud Aqua Dubai", marca: "Al Haramain", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Amber Oud Dubai Night", marca: "Al Haramain", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Agotado" },
+      { nombre: "Ombre Nomade", marca: "Louis Vuitton", tipo: "Nicho / Lujo", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Fakhar Black", marca: "Lattafa", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Vulcan Feu", marca: "French Avenue", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Vulcan Black Friday Edition", marca: "French Avenue", tipo: "Árabe", genero: "Unisex", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Supremacy Collector's Edition", marca: "Afnan", tipo: "Árabe", genero: "Hombre", ml: 100, precio: 55, estado: "Disponible" },
+      { nombre: "Paradise Garden", marca: "Jean Paul Gaultier", tipo: "Diseñador", genero: "Hombre", ml: 100, precio: 55, estado: "Agotado" },
+
+      // $60 USD — Sets (2)
+      { nombre: "Set 212 3x30ml", marca: "Carolina Herrera", tipo: "Set", genero: "Hombre", presentacion: "3x30ml", precio: 60, estado: "Disponible" },
+      { nombre: "Set 1 Million 3x50ml", marca: "Paco Rabanne", tipo: "Set", genero: "Hombre", presentacion: "3x50ml", precio: 60, estado: "Agotado" }
+    ];
+
+    const slugify = (str) => str
+      .toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+
+    const getImgSrc = (p) => p.img || `img/${slugify(p.marca + "-" + p.nombre)}.jpg`;
+    const getSizeLabel = (p) => p.presentacion || (p.ml ? `${p.ml} ml` : "");
+
+    const els = {
+      carouselTrack: document.getElementById("carouselTrack"),
+      grid: document.getElementById("grid"),
+      countText: document.getElementById("countText"),
+      search: document.getElementById("search"),
+      price: document.getElementById("priceFilter"),
+      gender: document.getElementById("genderFilter"),
+      type: document.getElementById("typeFilter"),
+      size: document.getElementById("sizeFilter"),
+      status: document.getElementById("statusFilter"),
+      modalOverlay: document.getElementById("modalOverlay"),
+      modalClose: document.getElementById("modalClose"),
+      modalBadge: document.getElementById("modalBadge"),
+      modalImg: document.getElementById("modalImg"),
+      modalFallback: document.getElementById("modalFallback"),
+      modalBrand: document.getElementById("modalBrand"),
+      modalName: document.getElementById("modalName"),
+      modalTags: document.getElementById("modalTags"),
+      modalPrice: document.getElementById("modalPrice"),
+      modalOrderBtn: document.getElementById("modalOrderBtn")
+    };
+
+    let filteredList = [];
+
+    function renderCarousel() {
+      const items = [...destacadosCarrusel, ...destacadosCarrusel];
+      els.carouselTrack.innerHTML = items.map((p, idx) => {
+        const realIdx = idx % destacadosCarrusel.length;
+        return `
+          <div class="rosca-item" data-rosca-idx="${realIdx}" title="${p.marca} ${p.nombre}">
+            <img src="${getImgSrc(p)}" alt="${p.marca} ${p.nombre}" loading="lazy"
+                 onerror="this.style.opacity='0.15';" />
+          </div>
+        `;
+      }).join("");
+    }
+
+    els.carouselTrack.addEventListener("click", (e) => {
+      const item = e.target.closest(".rosca-item");
+      if (!item) return;
+      openModalWithItem(destacadosCarrusel[Number(item.dataset.roscaIdx)]);
+    });
+
+    function openModalWithItem(p) {
+      if (!p) return;
+
+      const imgFile = getImgSrc(p);
+      const isAgotado = p.estado === "Agotado";
+      const sizeLabel = getSizeLabel(p);
+
+      els.modalBadge.textContent = p.estado;
+      els.modalBadge.className = `modal-badge ${isAgotado ? "agot" : "disp"}`;
+
+      els.modalFallback.style.display = "none";
+      els.modalFallback.textContent = p.nombre;
+      els.modalImg.style.display = "block";
+      els.modalImg.alt = `${p.marca} ${p.nombre}`;
+      els.modalImg.onerror = () => {
+        els.modalImg.style.display = "none";
+        els.modalFallback.style.display = "flex";
+      };
+      els.modalImg.src = imgFile;
+
+      els.modalBrand.textContent = p.marca;
+      els.modalName.textContent = p.nombre;
+      els.modalTags.innerHTML = `
+        <span class="modal-tag">${p.tipo}</span>
+        ${p.genero ? `<span class="modal-tag">${p.genero}</span>` : ""}
+        ${sizeLabel ? `<span class="modal-tag">${sizeLabel}</span>` : ""}
+      `;
+      els.modalPrice.textContent = `$${p.precio} USD`;
+
+      const detailParts = [p.marca, p.nombre, sizeLabel].filter(Boolean).join(" ");
+      const msg = isAgotado
+        ? `Hola Habibi Vault, quisiera consultar cuándo vuelve a estar disponible: ${detailParts} ($${p.precio} USD).`
+        : `Hola Habibi Vault, quiero realizar un pedido de: ${detailParts} ($${p.precio} USD).`;
+      els.modalOrderBtn.textContent = isAgotado ? "Consultar disponibilidad" : "Realizar pedido";
+      els.modalOrderBtn.href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+
+      els.modalOverlay.classList.add("active");
+      els.modalOverlay.setAttribute("aria-hidden", "false");
+    }
+
+    function openModal(index) {
+      openModalWithItem(filteredList[index]);
+    }
+
+    function closeModal() {
+      els.modalOverlay.classList.remove("active");
+      els.modalOverlay.setAttribute("aria-hidden", "true");
+    }
+
+    els.modalClose.addEventListener("click", closeModal);
+    els.modalOverlay.addEventListener("click", (e) => {
+      if (e.target === els.modalOverlay) closeModal();
+    });
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeModal();
+    });
+
+    function render() {
+      const q = els.search.value.trim().toLowerCase();
+      const qCompact = q.replace(/\s+/g, "");
+      const price = els.price.value;
+      const gender = els.gender.value;
+      const type = els.type.value;
+      const size = els.size.value;
+      const status = els.status.value;
+
+      filteredList = perfumes.filter(p => {
+        const sizeLabel = getSizeLabel(p).toLowerCase().replace(/\s+/g, "");
+        const matchQ = !q ||
+          p.nombre.toLowerCase().includes(q) ||
+          p.marca.toLowerCase().includes(q) ||
+          (sizeLabel && sizeLabel.includes(qCompact));
+        const matchPrice = price === "all" || String(p.precio) === price;
+        const matchGender = gender === "all" || p.genero === gender;
+        const matchType = type === "all" || p.tipo === type;
+        const matchSize =
+          size === "all" ||
+          (size === "50" && p.ml === 50) ||
+          (size === "100" && p.ml === 100) ||
+          (size === "sets" && Boolean(p.presentacion)) ||
+          (size === "standard" && !p.ml && !p.presentacion);
+        const matchStatus = status === "all" || p.estado === status;
+        return matchQ && matchPrice && matchGender && matchType && matchSize && matchStatus;
+      });
+
+      els.countText.textContent = `Mostrando ${filteredList.length} de ${perfumes.length} fragancias`;
+
+      if (!filteredList.length) {
+        els.grid.innerHTML = `<div class="empty">No hay fragancias que coincidan con ese filtro.</div>`;
+        return;
+      }
+
+      els.grid.innerHTML = filteredList.map((p, idx) => {
+        const imgFile = getImgSrc(p);
+        const isAgotado = p.estado === "Agotado";
+        const sizeLabel = getSizeLabel(p);
+        return `
+          <article class="card ${isAgotado ? "agotado" : ""}" data-idx="${idx}">
+            <div class="card-inner">
+              <div class="thumb">
+                <span class="badge-estado ${isAgotado ? "agot" : "disp"}">${p.estado}</span>
+                <img src="${imgFile}" alt="${p.marca} ${p.nombre}" loading="lazy"
+                     onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+                <div class="fallback" style="display:none;">${p.nombre}</div>
+              </div>
+              <div class="body">
+                <div class="brand-tag">${p.marca}</div>
+                <div class="name">${p.nombre}</div>
+                <div class="tags">
+                  <span class="tag">${p.tipo}</span>
+                  ${p.genero ? `<span class="tag">${p.genero}</span>` : ""}
+                  ${sizeLabel ? `<span class="tag">${sizeLabel}</span>` : ""}
+                </div>
+                <div class="price">$${p.precio} USD</div>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    els.grid.addEventListener("click", (e) => {
+      const card = e.target.closest(".card");
+      if (!card) return;
+      openModal(Number(card.dataset.idx));
+    });
+
+    [els.search, els.price, els.gender, els.type, els.size, els.status].forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+
+    renderCarousel();
+    render();
+  </script>
+</body>
+</html>
